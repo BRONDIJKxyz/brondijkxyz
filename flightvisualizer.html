@@ -24,12 +24,12 @@
 
     <!-- avoid dark-mode flash -->
     <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('pre-dark');}catch(e){}</script>
-    <style>html.pre-dark body{background:#060607;color:#F2F0EA;}</style>
+    <style>html.pre-dark body{background:#111;color:#f1f1f1;}</style>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/site.css?v=8">
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/site.css?v=9">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
@@ -42,14 +42,14 @@
     <header class="site">
         <div class="wrap">
             <a href="index.html" class="logo">brondijk.xyz</a>
-            <span class="logo-tag">builds useful tools, fast</span>
-            <nav>
-                <a href="blog.html">blog</a>
-                <a href="index.html#projects">projects</a>
-                <a href="contact.html">contact</a>
-                <a href="https://github.com/brondijkxyz" target="_blank" rel="noopener noreferrer">github</a>
-                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+            <nav aria-label="Main">
+                <a href="index.html#projects">Projects</a>
+                <a href="blog.html">Blog</a>
+                <a href="contact.html">Contact</a>
+                <a href="https://github.com/brondijkxyz">GitHub</a>
+                <a href="family.html">Family</a>
             </nav>
+            <button class="theme-toggle" id="themeToggle" type="button">Dark</button>
         </div>
     </header>
 
@@ -64,7 +64,7 @@
             </h1>
 
             <div class="project-section">
-                <h2><span class="emoji">🔍</span> Overview</h2>
+                <h2>Overview</h2>
                 <p>Flightvisualizer started as a personal project with a clear objective: I wanted to visualize my frequent flights on a global map, calculate the total distance traveled in kilometers, and estimate the CO2 emissions to easily offset them.</p>
 
                 <p>The development process began with Python-based visualization before expanding to a more comprehensive solution:</p>
@@ -89,7 +89,7 @@
             </div>
 
             <div class="project-section">
-                <h2><span class="emoji">✨</span> Key Features</h2>
+                <h2>Key Features</h2>
                 <ul class="feature-list">
                     <li>Visualization of personal flight history on an interactive global map</li>
                     <li>Calculation of total distance traveled in kilometers</li>
@@ -101,7 +101,7 @@
             </div>
 
             <div class="project-section">
-                <h2><span class="emoji">🛠️</span> Technical Implementation</h2>
+                <h2>Technical Implementation</h2>
                 <p>The project began as a Python-based data visualization tool using libraries like Matplotlib, Pandas, and GeoPy. The initial implementation focused on:</p>
 
                 <ul class="feature-list">
@@ -122,7 +122,7 @@
             </div>
 
             <div class="project-section">
-                <h2><span class="emoji">🚧</span> Current Status</h2>
+                <h2>Current Status</h2>
                 <p>The project is currently in the prototype phase with a working Python backend for data processing and visualization. The web interface is under development, with plans to release a beta version in the coming months.</p>
 
                 <p>Future development will focus on:</p>
@@ -148,6 +148,6 @@
         </div>
     </footer>
 
-    <script src="js/main.js"></script>
+    <script src="js/main.js?v=9"></script>
 </body>
 </html>

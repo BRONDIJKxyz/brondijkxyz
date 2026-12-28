@@ -24,12 +24,12 @@
 
     <!-- avoid dark-mode flash -->
     <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('pre-dark');}catch(e){}</script>
-    <style>html.pre-dark body{background:#060607;color:#F2F0EA;}</style>
+    <style>html.pre-dark body{background:#111;color:#f1f1f1;}</style>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/site.css?v=8">
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/site.css?v=9">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
@@ -42,14 +42,14 @@
     <header class="site">
         <div class="wrap">
             <a href="index.html" class="logo">brondijk.xyz</a>
-            <span class="logo-tag">builds useful tools, fast</span>
-            <nav>
-                <a href="blog.html">blog</a>
-                <a href="index.html#projects">projects</a>
-                <a href="contact.html">contact</a>
-                <a href="https://github.com/brondijkxyz" target="_blank" rel="noopener noreferrer">github</a>
-                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+            <nav aria-label="Main">
+                <a href="index.html#projects">Projects</a>
+                <a href="blog.html">Blog</a>
+                <a href="contact.html">Contact</a>
+                <a href="https://github.com/brondijkxyz">GitHub</a>
+                <a href="family.html">Family</a>
             </nav>
+            <button class="theme-toggle" id="themeToggle" type="button">Dark</button>
         </div>
     </header>
 
@@ -58,13 +58,13 @@
             <a href="index.html" class="back-link">← Back to projects</a>
             <h1>Thousand Nights</h1>
             <div class="case-meta">
-                <span class="chip live">● live</span>
+                <span class="chip live">live</span>
                 <span class="chip">reading app</span>
                 <span class="chip">no framework</span>
                 <span class="chip">works offline</span>
                 <span class="chip">GitHub Pages</span>
             </div>
-            <p style="font-family:var(--font-mono);font-size:13px;color:var(--muted);margin:14px 0 6px;">A reading machine for a 1,000 day list: one story, one essay and one poem per day.</p>
+            <p style="font-family:var(--font-mono);font-size:17px;color:var(--muted);margin:14px 0 6px;">A reading machine for a 1,000 day list: one story, one essay and one poem per day.</p>
 
             <figure class="case-figure">
                 <img src="assets/projects/thousand-nights.jpg" alt="Thousand Nights homepage showing stories, essays and poems" loading="lazy" decoding="async">
@@ -72,7 +72,7 @@
             </figure>
 
             <div class="project-section">
-                <h2><span class="emoji">🔍</span> Overview</h2>
+                <h2>Overview</h2>
                 <p>The list came first: 1,000 days of reading, three texts per day, <strong>3,000 selections</strong> in total. The problem with a list like that is friction. You have to find the text, decide if you have time for it, and remember what you already read.</p>
                 <p>So the list became an app. It opens on your phone, suggests the next unread text in the category you want, tells you how long it takes to read, and opens the text itself. Nothing is locked behind a day counter: every selection is available from the first day. Mark a text as finished and it goes into your reading log with the date and your own note.</p>
 
@@ -94,7 +94,7 @@
             </div>
 
             <div class="project-section">
-                <h2><span class="emoji">✨</span> What it does</h2>
+                <h2>What it does</h2>
                 <ul class="feature-list">
                     <li><strong>Next unread:</strong> picks your next story, essay or poem, and prefers texts that open directly in the app.</li>
                     <li><strong>Time filters:</strong> up to 5, 10, 15 or 30 minutes. "Start with a short read" shows the unread texts under five minutes, shortest first.</li>
@@ -108,7 +108,7 @@
             </div>
 
             <div class="project-section">
-                <h2><span class="emoji">📚</span> Honest about the texts</h2>
+                <h2>Honest about the texts</h2>
                 <p>Getting 3,000 public domain texts into one app is mostly a matching problem, and the app says out loud how well each match went instead of pretending every link is perfect:</p>
                 <ul class="feature-list">
                     <li><strong>1,313 extracts</strong> have a unique title match with defined text boundaries and open directly.</li>
@@ -120,13 +120,13 @@
             </div>
 
             <div class="project-section">
-                <h2><span class="emoji">🔒</span> Your reading log stays yours</h2>
+                <h2>Your reading log stays yours</h2>
                 <p>Progress works as a guest, stored in that browser. Sign in with an email link and the log syncs privately between your devices: on edits, on reconnect, on returning to the tab, and every 30 seconds while the page is visible. Offline edits are queued, and a conflict between two devices asks you which version to keep.</p>
                 <p>Row level security limits reads to the signed-in user, writes go through an authenticated and version checked function, and retry IDs prevent duplicate writes. Only the public key is in the repository. No reading logs are committed.</p>
             </div>
 
             <div class="project-section">
-                <h2><span class="emoji">🛠️</span> How it is built</h2>
+                <h2>How it is built</h2>
                 <p>No framework, no bundler and no backend during reading. The app is static files on GitHub Pages, published by an action that first rebuilds the catalogue and runs the tests. The catalogue parser checks exactly 3,000 unique selection IDs, three per day. Parser tests cover paragraph continuity, verse line breaks, chapter boundaries and ambiguous matches, and browser tests cover reading, persistence, backups, exports and reopening offline.</p>
                 <p>A separate Python importer downloads and extracts the source texts, reuses its download cache, and writes a report of what it could and could not import. That import work stays out of the published app.</p>
             </div>
@@ -142,6 +142,6 @@
         </div>
     </footer>
 
-    <script src="js/main.js"></script>
+    <script src="js/main.js?v=9"></script>
 </body>
 </html>

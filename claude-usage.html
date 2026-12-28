@@ -24,12 +24,12 @@
 
     <!-- avoid dark-mode flash -->
     <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('pre-dark');}catch(e){}</script>
-    <style>html.pre-dark body{background:#060607;color:#F2F0EA;}</style>
+    <style>html.pre-dark body{background:#111;color:#f1f1f1;}</style>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/site.css?v=8">
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/site.css?v=9">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
@@ -42,14 +42,14 @@
     <header class="site">
         <div class="wrap">
             <a href="index.html" class="logo">brondijk.xyz</a>
-            <span class="logo-tag">builds useful tools, fast</span>
-            <nav>
-                <a href="blog.html">blog</a>
-                <a href="index.html#projects">projects</a>
-                <a href="contact.html">contact</a>
-                <a href="https://github.com/brondijkxyz" target="_blank" rel="noopener noreferrer">github</a>
-                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+            <nav aria-label="Main">
+                <a href="index.html#projects">Projects</a>
+                <a href="blog.html">Blog</a>
+                <a href="contact.html">Contact</a>
+                <a href="https://github.com/brondijkxyz">GitHub</a>
+                <a href="family.html">Family</a>
             </nav>
+            <button class="theme-toggle" id="themeToggle" type="button">Dark</button>
         </div>
     </header>
 
@@ -57,10 +57,10 @@
         <div class="container">
             <a href="index.html" class="back-link">← Back to projects</a>
             <h1>Claude usage in your menu bar</h1>
-            <p style="font-family:var(--font-mono);font-size:13px;color:var(--muted);margin:-4px 0 6px;">Free &amp; open source · <a href="#install">↓ How to install</a> · <a href="https://github.com/BRONDIJKxyz/claude-usage-swiftbar" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
+            <p style="font-family:var(--font-mono);font-size:17px;color:var(--muted);margin:-4px 0 6px;">Free &amp; open source · <a href="#install">↓ How to install</a> · <a href="https://github.com/BRONDIJKxyz/claude-usage-swiftbar" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
 
             <div class="project-section">
-                <h2><span class="emoji">🔍</span> Overview</h2>
+                <h2>Overview</h2>
                 <p>A <a href="https://github.com/swiftbar/SwiftBar" target="_blank" rel="noopener noreferrer">SwiftBar</a> plugin that shows your <strong>Claude Code plan usage and rate limits</strong> right in the macOS menu bar, so you see a limit coming before you hit it. The menu bar shows your worst limit as one compact percentage (<code>✳23%</code>), which turns orange at 80% and red at 95%. Click it for the full breakdown.</p>
 
                 <div class="tech-stack">
@@ -82,7 +82,7 @@
             </div>
 
             <div class="project-section">
-                <h2><span class="emoji">✨</span> What it shows</h2>
+                <h2>What it shows</h2>
                 <ul class="feature-list">
                     <li><strong>Session (5h):</strong> the rolling 5-hour limit, with its reset time</li>
                     <li><strong>Week (all models):</strong> the weekly limit across every model</li>
@@ -94,12 +94,12 @@
             </div>
 
             <div class="project-section">
-                <h2><span class="emoji">🔒</span> How it works, and privacy</h2>
+                <h2>How it works, and privacy</h2>
                 <p>The plugin reads your Claude Code OAuth token from the macOS Keychain (the <code>Claude Code-credentials</code> item that Claude Code itself creates) and calls the same usage endpoint the <code>/usage</code> command uses. Your token never leaves your machine, is never written to disk, and nothing is sent anywhere except Anthropic's own API.</p>
             </div>
 
             <div class="project-section" id="install">
-                <h2><span class="emoji">🛠️</span> Install</h2>
+                <h2>Install</h2>
                 <p>Needs macOS, SwiftBar (<code>brew install --cask swiftbar</code>), Node.js 18+ (<code>brew install node</code>), and Claude Code signed in. Then:</p>
                 <ul class="feature-list">
                     <li><code>git clone https://github.com/BRONDIJKxyz/claude-usage-swiftbar.git</code></li>
@@ -119,6 +119,6 @@
         </div>
     </footer>
 
-    <script src="js/main.js"></script>
+    <script src="js/main.js?v=9"></script>
 </body>
 </html>

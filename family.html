@@ -1,66 +1,92 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="referrer" content="no-referrer">
-<title>Familie | brondijk.xyz</title>
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
-<style>
-*{box-sizing:border-box;margin:0}
-html,body{height:100%}
-body{display:flex;flex-direction:column;background:#fff;color:#111;font:17px/1.5 'Schibsted Grotesk',Helvetica,Arial,sans-serif}
-header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:8px clamp(18px,4vw,48px);border-bottom:1px solid #d4d4d4}
-header a,header button{display:flex;align-items:center;min-height:44px;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-underline-offset:.18em}
-header a{font-size:19px;font-weight:700;text-decoration:none}
-header button{text-decoration:underline}
-main{padding:clamp(40px,9vw,110px) clamp(18px,4vw,48px)}
-h1{font-size:clamp(32px,4vw,50px);line-height:1.08;letter-spacing:-.02em}
-main p{margin-top:16px;max-width:34em}
-form{margin-top:28px;max-width:440px}
-label{display:block;font-weight:700;margin-bottom:6px}
-.row{display:flex;gap:8px}
-input{flex:1;min-width:0;height:48px;padding:0 12px;font:inherit;color:#111;background:#fff;border:1px solid #111;border-radius:0}
-form button{height:48px;padding:0 20px;font:inherit;font-weight:700;color:#fff;background:#111;border:0;cursor:pointer}
-form button:disabled{opacity:.6}
-:focus-visible{outline:3px solid #e5484d;outline-offset:2px}
-iframe{flex:1;width:100%;min-height:0;border:0}
-[hidden]{display:none!important}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <title>Familie | brondijk.xyz</title>
+    <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('pre-dark');}catch(e){}</script>
+    <style>html.pre-dark body{background:#111;color:#f1f1f1;}
+    .open, .open body { height: 100%; } .open body { display: flex; flex-direction: column; }
+    .open iframe { flex: 1; width: 100%; min-height: 0; border: 0; background: #fff; }
+    #form { max-width: 460px; margin-top: 26px; } #form label { font-weight: 700; }
+    .row { display: flex; gap: 8px; margin-top: 6px; } [hidden] { display: none !important; }</style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/site.css?v=9">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
+    <link rel="manifest" href="assets/favicon/site.webmanifest">
+    <link rel="shortcut icon" href="assets/favicon/favicon.ico">
 </head>
 <body>
-<header><a href="/">brondijk.xyz</a><button id="lock" type="button" hidden>Vergrendelen</button></header>
-<main id="gate">
-  <h1>Familie</h1>
-  <p id="intro">Deze pagina is alleen voor familie.</p>
-  <form id="form" hidden>
-    <label for="pw">Wachtwoord</label>
-    <div class="row"><input id="pw" type="password" autocomplete="current-password" required><button id="go">Openen</button></div>
-    <p id="msg" role="status"></p>
-  </form>
-  <noscript><p>Zet JavaScript aan om deze pagina te openen.</p></noscript>
-</main>
-<!-- Encrypted by scripts/encrypt_family.mjs. Never put readable family data in this file. -->
-<script type="application/json" id="data">null</script>
-<script>
-{
-const $=id=>document.getElementById(id),box=JSON.parse($('data').textContent);
-const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-if(box)$('form').hidden=false;else $('intro').textContent='De stamboom staat hier nog niet.';
-$('form').onsubmit=async e=>{
-  e.preventDefault();$('go').disabled=true;$('msg').textContent='Even geduld…';
-  try{
-    const base=await crypto.subtle.importKey('raw',new TextEncoder().encode($('pw').value.normalize('NFC')),'PBKDF2',false,['deriveKey']);
-    const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:bytes(box.salt),iterations:box.iterations},base,{name:'AES-GCM',length:256},false,['decrypt']);
-    const html=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(box.iv)},key,bytes(box.data)));
-    const f=document.createElement('iframe');f.title='Stamboom';f.srcdoc=html;
-    $('pw').value='';$('msg').textContent='';$('gate').hidden=true;$('lock').hidden=false;document.body.append(f);
-  }catch{$('msg').textContent='Dat wachtwoord klopt niet.';$('pw').select()}
-  $('go').disabled=false;
-};
-$('lock').onclick=()=>location.reload();
-}
-</script>
+    <header class="site">
+        <div class="wrap">
+            <a href="index.html" class="logo">brondijk.xyz</a>
+            <nav aria-label="Main">
+                <a href="index.html#projects">Projects</a>
+                <a href="blog.html">Blog</a>
+                <a href="contact.html">Contact</a>
+                <a href="https://github.com/brondijkxyz">GitHub</a>
+                <a href="family.html">Family</a>
+            </nav>
+            <button class="theme-toggle" id="themeToggle" type="button">Dark</button>
+        </div>
+    </header>
+
+    <main class="wrap message" id="gate">
+        <h1>Familie</h1>
+        <p>Deze pagina is alleen voor familie.</p>
+        <form id="form">
+            <label for="pw">Wachtwoord</label>
+            <div class="row"><input id="pw" type="password" autocomplete="current-password" required><button class="button" id="go">Openen</button></div>
+            <p id="msg" role="status"></p>
+        </form>
+        <noscript><p>Zet JavaScript aan om deze pagina te openen.</p></noscript>
+    </main>
+
+    <script src="js/main.js?v=9"></script>
+    <script>
+    // assets/family.bin = salt (16 bytes) + iv (12) + AES-256-GCM(gzip(html)).
+    // Made by scripts/encrypt_family.mjs. Never commit the readable version.
+    {
+    const $ = id => document.getElementById(id);
+    let file;
+    async function download() {
+        const res = await fetch('assets/family.bin', { cache: 'no-cache' });
+        if (!res.ok) throw new Error('download');
+        const total = Number(res.headers.get('Content-Length')), reader = res.body.getReader(), parts = [];
+        let got = 0;
+        for (;;) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            parts.push(value); got += value.length;
+            $('msg').textContent = total ? `Laden: ${Math.min(100, Math.round(got / total * 100))}%` : `Laden: ${(got / 1e6).toFixed(1)} MB`;
+        }
+        return new Uint8Array(await new Blob(parts).arrayBuffer());
+    }
+    $('form').onsubmit = async e => {
+        e.preventDefault(); $('go').disabled = true;
+        try {
+            file = file || await download();
+            $('msg').textContent = 'Openen…';
+            const base = await crypto.subtle.importKey('raw', new TextEncoder().encode($('pw').value.trim().normalize('NFC')), 'PBKDF2', false, ['deriveKey']);
+            const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: file.slice(0, 16), iterations: 1000000 }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+            const zipped = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: file.slice(16, 28) }, key, file.subarray(28));
+            const html = await new Response(new Blob([zipped]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+            const frame = document.createElement('iframe');
+            frame.title = 'Stamboom'; frame.srcdoc = html;
+            $('pw').value = ''; $('gate').hidden = true;
+            document.documentElement.classList.add('open'); document.body.append(frame);
+        } catch (err) {
+            $('msg').textContent = err.name === 'OperationError' ? 'Dat wachtwoord klopt niet.' : 'Laden is niet gelukt. Probeer het opnieuw.';
+            $('pw').select();
+        }
+        $('go').disabled = false;
+    };
+    }
+    </script>
 </body>
 </html>

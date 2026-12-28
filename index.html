@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>brondijk.xyz: builds useful tools, fast</title>
-    <meta name="description" content="Maarten Brondijk: a personal collection of tools and experiments built fast with AI, plus a blog.">
+    <meta name="description" content="Maarten Brondijk: a personal collection of tools and experiments, plus a blog.">
     <!-- Open Graph / Twitter -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="brondijk.xyz">
     <meta property="og:title" content="brondijk.xyz: builds useful tools, fast">
-    <meta property="og:description" content="Maarten Brondijk: a personal collection of tools and experiments built fast with AI, plus a blog.">
+    <meta property="og:description" content="Maarten Brondijk: a personal collection of tools and experiments, plus a blog.">
     <meta property="og:url" content="https://brondijk.xyz/">
     <meta property="og:image" content="https://brondijk.xyz/assets/social-card.png">
     <meta property="og:image:width" content="1200">
@@ -17,18 +17,17 @@
     <meta property="og:image:alt" content="brondijk.xyz: builds useful tools, fast">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="brondijk.xyz: builds useful tools, fast">
-    <meta name="twitter:description" content="Maarten Brondijk: a personal collection of tools and experiments built fast with AI, plus a blog.">
+    <meta name="twitter:description" content="Maarten Brondijk: a personal collection of tools and experiments, plus a blog.">
     <meta name="twitter:image" content="https://brondijk.xyz/assets/social-card.png">
 
     <!-- avoid dark-mode flash -->
     <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('pre-dark');}catch(e){}</script>
-    <style>html.pre-dark body{background:#060607;color:#F2F0EA;}</style>
+    <style>html.pre-dark body{background:#111;color:#f1f1f1;}</style>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/site.css?v=8">
-    <link rel="stylesheet" href="css/linkedin-embed.css">
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/site.css?v=9">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
@@ -41,242 +40,88 @@
     <header class="site">
         <div class="wrap">
             <a href="index.html" class="logo">brondijk.xyz</a>
-            <span class="logo-tag">builds useful tools, fast</span>
-            <nav>
-                <a href="blog.html">blog</a>
-                <a href="#projects">projects</a>
-                <a href="contact.html">contact</a>
-                <a href="https://github.com/brondijkxyz" target="_blank" rel="noopener noreferrer">github</a>
-                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+            <nav aria-label="Main">
+                <a href="index.html#projects">Projects</a>
+                <a href="blog.html">Blog</a>
+                <a href="contact.html">Contact</a>
+                <a href="https://github.com/brondijkxyz">GitHub</a>
+                <a href="family.html">Family</a>
             </nav>
+            <button class="theme-toggle" id="themeToggle" type="button">Dark</button>
         </div>
     </header>
 
-    <main class="wrap">
-        <section class="hero">
-            <div class="kicker">maarten brondijk · builder</div>
-            <h1>I build useful tools. <span class="hl">Fast.</span></h1>
-            <p>Tools built with AI. Some are useful, some are just for fun.</p>
-            <a class="hero-latest" href="blog/building-a-crypto-trading-bot.html">
-                <span class="hl-tag">Latest post</span>
-                <span class="hl-title">I built a memecoin trading bot (and it's losing money)</span>
-                <span class="hl-date">2026-07-13</span>
-                <span class="hl-arrow">→</span>
-            </a>
-        </section>
+    <main>
+<section class="wrap intro">
+  <div>
+    <h1>The sliders in our tasting software <span class="nobr">annoyed me,</span> so I built our own.</h1>
+    <p>That happens a lot. There’s also an <a href="wk-pool.html">office World Cup pool</a>, a <a href="thousand-nights.html">reading list that takes 1,000 days</a> and a <a href="blog/building-a-crypto-trading-bot.html">trading bot that loses money</a>. I build them myself.</p>
+  </div>
+  <figure>
+    <div class="globe"><img src="assets/projects/order-visualizer.jpg" width="1200" height="810" alt="Map of Europe with coloured lines running from Amsterdam to order destinations"></div>
+    <figcaption>Every line is a Jimmy Joy order that left Amsterdam in 2025. <a href="https://www.linkedin.com/posts/maartenbrondijk_datavisualization-logistics-supplychain-activity-7412104459511562242-frBd">Watch it move on LinkedIn</a>. Map by Mapbox.</figcaption>
+  </figure>
+</section>
 
-        <div class="section-label contrib-label">GitHub activity</div>
-        <a class="contrib card" href="https://github.com/brondijkxyz" target="_blank" rel="noopener noreferrer" aria-label="GitHub contributions for brondijkxyz">
-            <div class="contrib-head">
-                <span class="contrib-total" id="contrib-total">Loading GitHub activity…</span>
-                <span class="contrib-handle">@brondijkxyz ↗</span>
-            </div>
-            <div class="contrib-scroll">
-                <div class="contrib-cal">
-                    <div class="contrib-months" id="contrib-months" aria-hidden="true"></div>
-                    <div class="contrib-graph" id="contrib-graph" role="img" aria-label="GitHub contributions, last 6 months"></div>
-                </div>
-            </div>
-            <div class="contrib-legend">
-                <span>Less</span>
-                <span class="cl l0"></span><span class="cl l1"></span><span class="cl l2"></span><span class="cl l3"></span><span class="cl l4"></span>
-                <span>More</span>
-            </div>
-            <div class="contrib-tip" id="contrib-tip"></div>
-        </a>
-        <p style="margin:10px 2px 0;font-family:var(--font-mono);font-size:13px;">
-            <a href="git-activity.html">See the full 2-year commit charts: cumulative &amp; daily &rarr;</a>
-        </p>
+<section class="wrap work" id="projects">
+  <article class="lead">
+    <div>
+      <h2>Taste Lab</h2>
+      <p>Tap a score, leave a comment, done. We run our own tastings and shelf-life tests at Jimmy Joy with it, and stopped paying €5,000 a year for software.</p>
+      <p><a href="taste-lab.html">How it came about</a><br><a href="https://jimmy-joy-sensory.vercel.app/demo">Try the demo</a></p>
+    </div>
+    <div class="shot taste"><img src="assets/projects/taste-lab.jpg" width="1920" height="940" alt="Taste Lab: rating a blind sample from 0 to 10"></div>
+  </article>
 
-        <div id="projects"></div>
-        <div class="section-label">Featured</div>
-        <div class="grid">
-            <div class="card featured">
-                <div class="shot shot-overview">
-                    <img src="assets/projects/taste-lab.jpg" alt="Taste Lab demo with blind samples and a 0 to 10 rating scale" loading="lazy" onerror="this.style.display='none'">
-                    <span class="ph">Jimmy Joy Taste Lab</span>
-                </div>
-                <h3>Jimmy Joy Taste Lab <span class="status live"><span class="pip"></span>live</span></h3>
-                <p class="desc">I got annoyed with the sliders in our tasting software. So I built Taste Lab for Jimmy Joy. Now we save <strong>€5,000 a year in software fees</strong>, run our own tastings, and keep improving the tool with the people who use it.</p>
-                <div class="how"><b>From tasting to report:</b> Tap a score, add a comment and submit. Shelf-life tests have moved out of spreadsheets too, with a searchable history and the original tester comments. Built with AI using Next.js, Supabase and Vercel.</div>
-                <div class="foot">
-                    <div class="badges">
-                        <span class="badge">demo, no sign-in</span>
-                        <span class="badge">€5,000/year in software fees saved</span>
-                        <span class="badge">tastings + shelf-life tests</span>
-                    </div>
-                    <a class="cta" href="taste-lab.html">Read the story →</a>
-                </div>
-            </div>
-        </div>
+  <div class="pair">
+    <article>
+      <div class="shot pool"><img src="assets/projects/wk-overview.jpg" width="775" height="431" loading="lazy" alt="World Cup pool during Paraguay against France"></div>
+      <h3><a href="wk-pool.html">World Cup pool</a></h3>
+      <p>Scorito wanted €200 per group. This took about an hour to get live, and 30 colleagues joined.</p>
+    </article>
+    <article>
+      <div class="shot"><img src="assets/projects/thousand-nights.jpg" width="1920" height="884" loading="lazy" alt="Thousand Nights: choose a story, essay or poem"></div>
+      <h3><a href="thousand-nights.html">Thousand Nights</a></h3>
+      <p>One story, one essay and one poem a day, for 1,000 days. I was five texts in when I took this screenshot. 2,995 to go.</p>
+    </article>
+  </div>
 
-        <div class="section-label">Recent builds</div>
-        <div class="grid two">
-            <div class="card">
-                <div class="shot">
-                    <img src="assets/projects/wk-overview.jpg" alt="WK 2026 Prediction Pool overview: header, full navigation, and a live match" loading="lazy" onerror="this.style.display='none'">
-                    <span class="ph">WK 2026 Prediction Pool</span>
-                </div>
-                <h3>WK 2026 Prediction Pool <span class="status live"><span class="pip"></span>live</span></h3>
-                <p class="desc">An office World Cup pool I built instead of paying Scorito €200 per group: idea to live in about an hour, now used by 30 colleagues. Live scores, match minutes and goalscorers auto-import from a public API, and the leaderboard reshuffles in real time during matches. Weekly bonus rounds, closest-guess metagames, fully customizable scoring. Free, no ads.</p>
-                <div class="how"><b>How:</b> React + Vite on Netlify Functions &amp; Blobs, fully serverless, no database. Live match data pulled from a public football API.</div>
-                <div class="badges">
-                    <span class="badge">30 players</span>
-                    <span class="badge">104 matches</span>
-                    <span class="badge">live scores via API</span>
-                    <span class="badge">idea → live in 1h</span>
-                    <span class="badge">€200 saved</span>
-                </div>
-                <div class="foot">
-                    <a class="cta" href="wk-pool.html">Read the case study →</a>
-                </div>
-            </div>
+  <ul class="rest">
+    <li><a href="claude-usage.html">Claude usage</a><span>Shows your Claude Code limits in the Mac menu bar</span><span>Open source</span></li>
+    <li><span>Stock dashboard</span><span>Tells us what runs out, and when</span><span>Internal</span></li>
+    <li><span>Master Insights</span><span>Daily revenue against the monthly target</span><span>Internal</span></li>
+    <li><a href="flightvisualizer.html">Flightvisualizer</a><span>Flights on a world map</span><span>Python</span></li>
+    <li><a href="taskflow.html">Taskflow</a><span>A small task manager with some automation</span><span>Web</span></li>
+    <li><a href="sidequests.html">Side quests</a><span>Smaller experiments, including a squat coach</span><span>For fun</span></li>
+  </ul>
+</section>
 
-            <div class="card">
-                <div class="shot shot-overview">
-                    <img src="assets/projects/thousand-nights.jpg" alt="Thousand Nights homepage with story, essay and poem categories" loading="lazy" onerror="this.style.display='none'">
-                    <span class="ph">Thousand Nights</span>
-                </div>
-                <h3>Thousand Nights <span class="status live"><span class="pip"></span>live</span></h3>
-                <p class="desc">A reading machine for a 1,000 day list: one story, one essay and one poem per day, 3,000 texts in total. It picks your next unread text, tells you how long it takes, opens it in the app, and keeps your reading log in sync between devices.</p>
-                <div class="how"><b>How:</b> Plain JavaScript on GitHub Pages, no framework and no backend while reading. A Python importer pulls public domain texts from Gutenberg; Supabase syncs the reading log.</div>
-                <div class="foot">
-                    <div class="badges">
-                        <span class="badge">3,000 selections</span>
-                        <span class="badge">1,313 readable</span>
-                        <span class="badge">works offline</span>
-                    </div>
-                    <a class="cta" href="thousand-nights.html">View project →</a>
-                </div>
-            </div>
-        </div>
+<section class="bot"><div class="wrap">
+  <div>
+    <h2>I gave a bot $100 to trade memecoins. It has about $60 left.</h2>
+    <p>I built it from my phone and ran it from Telegram. Most of the losses were scams, including a token that disappeared from my wallet three seconds after I bought it.</p>
+    <p><a href="blog/building-a-crypto-trading-bot.html">Read what went wrong</a></p>
+  </div>
+  <dl><dt>Trades</dt><dd>34</dd><dt>Win rate</dt><dd>32%</dd><dt>Trading result</dt><dd>−16%</dd><dt>Lost to scams</dt><dd>−21%</dd></dl>
+</div></section>
 
-        <div class="section-label">Tools that run daily</div>
-        <div class="grid two">
-            <div class="card">
-                <div class="shot">
-                    <img src="assets/projects/stock-dashboard-jj.png" alt="Stock Dashboard JJ" loading="lazy" onerror="this.style.display='none'">
-                    <span class="ph">Stock Dashboard · JJ</span>
-                </div>
-                <h3>Stock Dashboard · JJ <span class="status daily"><span class="pip"></span>daily</span></h3>
-                <p class="desc">An operational stock command-centre for a nutrition brand that tracks every SKU across EU &amp; US, flags below-safety and critical stock, and projects out-of-stock dates from the live subscription queue.</p>
-                <div class="how"><b>How:</b> Python pipeline off Google Sheets masters → a fast static dashboard. Automatic safety-stock and reorder logic, EU/US toggle.</div>
-                <div class="foot">
-                    <div class="badges">
-                        <span class="badge">51 SKUs</span>
-                        <span class="badge">EU + US</span>
-                        <span class="badge">€453K stock value</span>
-                    </div>
-                    <span class="nolink">internal tool · screenshots only</span>
-                </div>
-            </div>
-
-
-            <div class="card">
-                <div class="shot">
-                    <img src="assets/projects/master-insights.png" alt="Master Insights dashboard" loading="lazy" onerror="this.style.display='none'">
-                    <span class="ph">Master Insights</span>
-                </div>
-                <h3>Master Insights <span class="status daily"><span class="pip"></span>daily</span></h3>
-                <p class="desc">A revenue command-centre: month-to-date vs target pacing, channel split (Shopify vs Recharge, INT vs US), subscription share, and a daily revenue-vs-target curve against last year.</p>
-                <div class="how"><b>How:</b> Aggregates daily sales across channels into one EUR view (incl. USD conversion) with live pacing against monthly targets.</div>
-                <div class="foot">
-                    <div class="badges">
-                        <span class="badge">MTD pacing</span>
-                        <span class="badge">multi-channel</span>
-                        <span class="badge">EUR + USD</span>
-                    </div>
-                    <span class="nolink">internal tool · screenshots only</span>
-                </div>
-            </div>
-
-            <article class="card order-story">
-                <div class="order-story-copy">
-                    <h3>Order Visualizer <span class="status daily"><span class="pip"></span>2025</span></h3>
-                    <p class="desc">A 3D globe that draws every order shipped from Amsterdam to the world: glowing arcs from the warehouse to each destination city. See it in action in my LinkedIn post.</p>
-                    <div class="how"><b>How:</b> Mapbox GL globe with great-circle arcs generated from anonymised order geodata. Only city and postal code, no personal data.</div>
-                    <img class="order-still" src="assets/projects/order-visualizer.jpg" alt="Order Visualizer globe showing shipping routes from Amsterdam" loading="lazy">
-                    <a class="order-post-link" href="https://www.linkedin.com/posts/maartenbrondijk_datavisualization-logistics-supplychain-activity-7412104459511562242-frBd" target="_blank" rel="noopener noreferrer">Watch on LinkedIn ↗</a>
-                </div>
-                <div class="linkedin-embed">
-                    <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7412104385385811969?collapsed=1" height="550" width="504" loading="lazy" allowfullscreen title="Maarten Brondijk’s Order Visualizer demonstration on LinkedIn"></iframe>
-                    <p>Post not showing? <a href="https://www.linkedin.com/posts/maartenbrondijk_datavisualization-logistics-supplychain-activity-7412104459511562242-frBd" target="_blank" rel="noopener noreferrer">Open it on LinkedIn ↗</a></p>
-                </div>
-            </article>
-        </div>
-
-        <div class="section-label">More projects</div>
-        <div class="grid two">
-            <div class="card">
-                <div class="shot">
-                    <img src="assets/projects/claude-usage-dropdown.png" alt="Claude usage SwiftBar plugin dropdown" loading="lazy" onerror="this.style.display='none'">
-                    <span class="ph">Claude usage</span>
-                </div>
-                <h3>Claude usage in your menu bar</h3>
-                <p class="desc">A SwiftBar plugin that shows your Claude Code plan usage and rate limits in the macOS menu bar, so you see a limit coming before you hit it.</p>
-                <div class="foot">
-                    <div class="badges"><span class="badge">SwiftBar</span><span class="badge">macOS</span><span class="badge">open source</span></div>
-                    <a class="cta" href="claude-usage.html">View project →</a>
-                </div>
-            </div>
-            <div class="card">
-                <div class="shot">
-                    <img src="assets/images/Flightvisualizer/final_flight_map.png" alt="Flightvisualizer global flight map" loading="lazy" onerror="this.style.display='none'">
-                    <span class="ph">Flightvisualizer</span>
-                </div>
-                <h3>Flightvisualizer.com</h3>
-                <p class="desc">Real-time flight tracking visualization with global coverage.</p>
-                <div class="foot">
-                    <div class="badges"><span class="badge">python</span><span class="badge">maps</span></div>
-                    <a class="cta" href="flightvisualizer.html">View project →</a>
-                </div>
-            </div>
-            <div class="card">
-                <div class="shot shot-overview">
-                    <img src="assets/projects/taskflow.jpg" alt="Taskflow project overview page" loading="lazy" onerror="this.style.display='none'">
-                    <span class="ph">Taskflow</span>
-                </div>
-                <h3>Taskflow-done.com</h3>
-                <p class="desc">Minimalist task management with automation built in.</p>
-                <div class="foot">
-                    <div class="badges"><span class="badge">web</span><span class="badge">automation</span></div>
-                    <a class="cta" href="taskflow.html">View project →</a>
-                </div>
-            </div>
-            <div class="card">
-                <div class="shot shot-overview">
-                    <img src="assets/projects/sidequests.jpg" alt="Side quests project page featuring Squat Coach" loading="lazy" onerror="this.style.display='none'">
-                    <span class="ph">Side Quests</span>
-                </div>
-                <h3>Fun Side Quests</h3>
-                <p class="desc">A collection of smaller, experimental projects and coding adventures.</p>
-                <div class="foot">
-                    <div class="badges"><span class="badge">experiments</span></div>
-                    <a class="cta" href="sidequests.html">View side quests →</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="section-label">From the blog</div>
-        <div class="post-list">
-            <article class="post">
-                <div class="meta">2026-07-08 · mobile dev</div>
-                <h4><a href="blog/coding-from-my-phone-with-pocketdev.html">Coding from my phone with pocketdev and Claude Code</a></h4>
-                <p>An always-on €5/month cloud box running Claude Code, reachable only over your private VPN, that you can drive from your phone.</p>
-            </article>
-            <article class="post">
-                <div class="meta">2026-07-04 · infra</div>
-                <h4><a href="blog/setting-up-a-devbox-with-hetzner.html">Setting up a devbox with Hetzner</a></h4>
-                <p>A short, practical guide to spinning up a cheap, always-on cloud development box on Hetzner in about ten minutes.</p>
-            </article>
-            <article class="post">
-                <div class="meta">2025-05-16 · mindset</div>
-                <h4><a href="blog/first-post.html">You're the byproduct of what you prioritise</a></h4>
-                <p>It's essential to understand priorities and the role they play in your life. You're the byproduct of what you prioritise.</p>
-            </article>
-        </div>
-        <p style="margin:14px 2px 0;font-family:var(--font-mono);font-size:13px;"><a href="blog.html">See all posts →</a></p>
-    </main>
+<section class="wrap end">
+  <div>
+    <h2>Blog</h2>
+    <ul>
+      <li><a href="blog/coding-from-my-phone-with-pocketdev.html">Coding from my phone with pocketdev and Claude Code</a><time datetime="2026-07-08">8 July 2026</time></li>
+      <li><a href="blog/setting-up-a-devbox-with-hetzner.html">Setting up a devbox with Hetzner</a><time datetime="2026-07-04">4 July 2026</time></li>
+      <li><a href="blog/first-post.html">You’re the byproduct of what you prioritise</a><time datetime="2025-05-16">16 May 2025</time></li>
+    </ul>
+  </div>
+  <div>
+    <h2>GitHub</h2>
+    <div id="weeks" role="img" aria-label="Contributions per week over the last year"></div>
+    <p id="sum" aria-live="polite">Loading the last year…</p>
+    <p><a href="git-activity.html">See two years of commits</a></p>
+  </div>
+</section>
+</main>
 
     <footer class="site">
         <div class="wrap">
@@ -285,6 +130,6 @@
         </div>
     </footer>
 
-    <script src="js/main.js?v=7"></script>
+    <script src="js/main.js?v=9"></script>
 </body>
 </html>

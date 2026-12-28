@@ -24,12 +24,12 @@
 
     <!-- avoid dark-mode flash -->
     <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('pre-dark');}catch(e){}</script>
-    <style>html.pre-dark body{background:#060607;color:#F2F0EA;}</style>
+    <style>html.pre-dark body{background:#111;color:#f1f1f1;}</style>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/site.css?v=8">
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/site.css?v=9">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
@@ -42,14 +42,14 @@
     <header class="site">
         <div class="wrap">
             <a href="index.html" class="logo">brondijk.xyz</a>
-            <span class="logo-tag">builds useful tools, fast</span>
-            <nav>
-                <a href="blog.html">blog</a>
-                <a href="index.html#projects">projects</a>
-                <a href="contact.html">contact</a>
-                <a href="https://github.com/brondijkxyz" target="_blank" rel="noopener noreferrer">github</a>
-                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+            <nav aria-label="Main">
+                <a href="index.html#projects">Projects</a>
+                <a href="blog.html">Blog</a>
+                <a href="contact.html">Contact</a>
+                <a href="https://github.com/brondijkxyz">GitHub</a>
+                <a href="family.html">Family</a>
             </nav>
+            <button class="theme-toggle" id="themeToggle" type="button">Dark</button>
         </div>
     </header>
 
@@ -58,13 +58,13 @@
             <a href="index.html" class="back-link">← Back to projects</a>
             <h1>Jimmy Joy Taste Lab</h1>
             <div class="case-meta">
-                <span class="chip live">● live</span>
+                <span class="chip live">live</span>
                 <span class="chip">internal tool</span>
                 <span class="chip">Next.js + Supabase</span>
                 <span class="chip">Amsterdam + Malta</span>
                 <span class="chip">open demo</span>
             </div>
-            <p style="font-family:var(--font-mono);font-size:13px;color:var(--muted);margin:14px 0 6px;">Our own tasting software. <strong>€5,000 a year saved in software fees.</strong> <a href="https://jimmy-joy-sensory.vercel.app/demo" target="_blank" rel="noopener noreferrer">Try the demo, no sign-in ↗</a> · <a href="#try">What the demo shows</a></p>
+            <p style="font-family:var(--font-mono);font-size:17px;color:var(--muted);margin:14px 0 6px;">Our own tasting software. <strong>€5,000 a year saved in software fees.</strong> <a href="https://jimmy-joy-sensory.vercel.app/demo" target="_blank" rel="noopener noreferrer">Try the demo, no sign-in ↗</a> · <a href="#try">What the demo shows</a></p>
 
             <figure class="case-figure">
                 <img src="assets/projects/taste-lab.jpg" alt="Taste Lab demo participant screen with blind samples and rating controls" loading="lazy" decoding="async">
@@ -106,7 +106,7 @@
             </figure>
 
             <div class="project-section" id="try">
-                <h2><span class="emoji">👀</span> Have a look yourself</h2>
+                <h2>Have a look yourself</h2>
                 <p>The app itself needs a company account, but the participant screen is open to anyone at <a href="https://jimmy-joy-sensory.vercel.app/demo" target="_blank" rel="noopener noreferrer">/demo</a>. It is the real tasting interface on a made-up round: five blind samples of one product, five attributes each, rated from 0 to 10.</p>
                 <ul class="feature-list">
                     <li>Rate the samples, skip one, then open <strong>Review answers</strong> and jump back to anything you want to change.</li>
@@ -118,7 +118,7 @@
             </div>
 
             <div class="project-section">
-                <h2><span class="emoji">🧪</span> The three workspaces</h2>
+                <h2>The three workspaces</h2>
                 <ul class="feature-list">
                     <li><strong>Development tastings:</strong> blind samples with automatic sample codes, a shared product list, named templates, and a compare view for 2 to 6 closed rounds of the same product.</li>
                     <li><strong>QA tests:</strong> a fixed comparison format with odour, appearance, colour, flavour, sweetness and texture on a five level difference scale, plus comparison photos stored privately in the database.</li>
@@ -127,13 +127,13 @@
             </div>
 
             <div class="project-section">
-                <h2><span class="emoji">📊</span> Reports people can actually read</h2>
+                <h2>Reports people can actually read</h2>
                 <p>Closing a tasting snapshots only the submitted answers. Blank answers stay blank, zero stays a valid score, and skips are left out of the summary instead of being counted as a low rating. Every report keeps its own ALL, Amsterdam and Malta view, so a difference between the two offices stays visible instead of being averaged away.</p>
                 <p>An organiser can also publish one <strong>AI report</strong> on a random public link. Claude writes the narrative; every number comes from the app's own calculation, not from the model. Only titles, products, sample codes, scale labels and aggregated scores go into the public payload. Source rows, participant fields and raw comments do not. Known names, emails and URLs are removed from comment fragments before analysis and from the narrative afterwards, and the text is labelled as AI generated.</p>
             </div>
 
             <div class="project-section">
-                <h2><span class="emoji">🔒</span> Access and safety</h2>
+                <h2>Access and safety</h2>
                 <ul class="feature-list">
                     <li>Management screens need a verified Google identity plus an explicitly granted, active membership. There is no open sign-up.</li>
                     <li>A tasting can separately allow guests through a link with a self reported name. Guests submit their own answers and see nothing else. Turning the link off revokes their reads and writes.</li>
@@ -143,13 +143,13 @@
             </div>
 
             <div class="project-section">
-                <h2><span class="emoji">🛠️</span> How it is built</h2>
+                <h2>How it is built</h2>
                 <p>Next.js on Vercel in front of Supabase, with the real logic in SQL functions and row level security rather than in the client. Database tests run against an isolated PostgreSQL engine with mock auth identities, so permissions and lifecycle rules are tested under actual database roles. Browser tests cover both the organiser and the participant side, including rejection of unauthenticated API and export requests.</p>
                 <p>Background work is persisted in PostgreSQL: report jobs take a three minute worker lease, checkpoint per location, count attempts and keep a safe error history, so a terminated invocation resumes where it stopped instead of starting a fresh billable run.</p>
             </div>
 
             <a href="https://jimmy-joy-sensory.vercel.app/demo" target="_blank" rel="noopener noreferrer" class="visit-site">Try the demo, no sign-in →</a>
-            <p style="font-family:var(--font-mono);font-size:13px;color:var(--muted);margin:14px 0 0;"><a href="https://jimmy-joy-sensory.vercel.app" target="_blank" rel="noopener noreferrer">The full app ↗</a> needs a company account, so it opens on the sign-in screen.</p>
+            <p style="font-family:var(--font-mono);font-size:17px;color:var(--muted);margin:14px 0 0;"><a href="https://jimmy-joy-sensory.vercel.app" target="_blank" rel="noopener noreferrer">The full app ↗</a> needs a company account, so it opens on the sign-in screen.</p>
         </div>
     </main>
 
@@ -160,6 +160,6 @@
         </div>
     </footer>
 
-    <script src="js/main.js"></script>
+    <script src="js/main.js?v=9"></script>
 </body>
 </html>

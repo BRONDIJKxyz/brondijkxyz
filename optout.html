@@ -9,51 +9,40 @@
 
     <!-- avoid dark-mode flash -->
     <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('pre-dark');}catch(e){}</script>
-    <style>html.pre-dark body{background:#060607;color:#F2F0EA;}</style>
+    <style>html.pre-dark body{background:#111;color:#f1f1f1;}</style>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/site.css?v=8">
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/site.css?v=9">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
     <link rel="manifest" href="assets/favicon/site.webmanifest">
     <link rel="shortcut icon" href="assets/favicon/favicon.ico">
-    <style>
-      .oo { text-align: center; padding: 80px 0 70px; }
-      .oo h1 { font-size: clamp(24px, 4vw, 32px); font-weight: 800; letter-spacing: -0.02em; margin: 0 0 12px; }
-      .oo p { color: var(--muted); max-width: 480px; margin: 0 auto 26px; }
-      .oo .status { font-family: var(--font-mono); font-size: 15px; font-weight: 600; padding: 12px 18px; border-radius: 10px; display: inline-block; margin-bottom: 24px; border: 1.5px solid var(--faint); }
-      .oo .status.is-off { color: var(--accent); border-color: var(--accent); }
-      .oo .status.is-on { color: var(--muted); }
-      .oo button.toggle { font-family: var(--font-mono); font-size: 14px; font-weight: 600; cursor: pointer; padding: 12px 22px; border-radius: 10px; border: 1.5px solid var(--accent); background: var(--accent); color: #fff; }
-      .oo button.toggle:hover { opacity: .9; }
-      .oo .note { font-size: 13px; color: var(--muted); margin-top: 30px; }
-    </style>
 </head>
 <body>
     <header class="site">
         <div class="wrap">
             <a href="index.html" class="logo">brondijk.xyz</a>
-            <span class="logo-tag">builds useful tools, fast</span>
-            <nav>
-                <a href="blog.html">blog</a>
-                <a href="index.html#projects">projects</a>
-                <a href="contact.html">contact</a>
-                <a href="https://github.com/brondijkxyz" target="_blank" rel="noopener noreferrer">github</a>
-                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+            <nav aria-label="Main">
+                <a href="index.html#projects">Projects</a>
+                <a href="blog.html">Blog</a>
+                <a href="contact.html">Contact</a>
+                <a href="https://github.com/brondijkxyz">GitHub</a>
+                <a href="family.html">Family</a>
             </nav>
+            <button class="theme-toggle" id="themeToggle" type="button">Dark</button>
         </div>
     </header>
 
     <main class="wrap">
-        <section class="oo">
+        <section class="message">
             <h1>Analytics opt-out</h1>
             <p>This flips a private flag stored only in this browser. When it is off, this browser is never counted in the site's analytics. Do this once on each browser or device you use.</p>
             <div id="status" class="status">Checking...</div>
             <div>
-                <button id="toggle" class="toggle">...</button>
+                <button id="toggle" class="toggle button">...</button>
             </div>
             <p class="note">Note: the flag lives in this browser's local storage, so it resets if you clear site data or use private/incognito windows.</p>
         </section>
@@ -90,6 +79,6 @@
         });
       })();
     </script>
-    <script src="js/main.js"></script>
+    <script src="js/main.js?v=9"></script>
 </body>
 </html>

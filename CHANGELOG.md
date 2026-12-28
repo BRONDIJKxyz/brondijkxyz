@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-28: New design
+
+- Restyled the homepage and all project, blog and utility pages: white, one typeface, plain links, header that stays in view.
+- Added a password-protected family page. Only the encrypted file is in the repository.
+
 ## 2026-10-03 — Taste Lab featured
 
 - Made Taste Lab the featured homepage project and moved the World Cup Pool into Recent builds.

@@ -22,12 +22,12 @@
 
     <!-- avoid dark-mode flash -->
     <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('pre-dark');}catch(e){}</script>
-    <style>html.pre-dark body{background:#060607;color:#F2F0EA;}</style>
+    <style>html.pre-dark body{background:#111;color:#f1f1f1;}</style>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/site.css?v=8">
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/site.css?v=9">
     <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon/favicon-16x16.png">
@@ -42,10 +42,10 @@
       .tg-msg.warn { border-left-color: #e6b43c; }
       .tg-b { font-weight: 700; } .g { color: #3fb950; } .r { color: #f85149; } .m { color: #8a9aa8; }
       .statgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); gap: 10px; margin: 18px 0; }
-      .statgrid .s { border: 1px solid rgba(128,128,128,.25); border-radius: 10px; padding: 12px 14px; }
-      .statgrid .s .n { font-size: 22px; font-weight: 700; } .statgrid .s .l { font-size: 12px; opacity:.7; text-transform: uppercase; letter-spacing:.04em; }
+      .statgrid .s { border: 1px solid var(--faint); padding: 12px 14px; }
+      .statgrid .s .n { font-size: 22px; font-weight: 700; } .statgrid .s .l { font-size: 15px; color: var(--muted); }
       .dashframe { width: 100%; height: 560px; border: 1px solid rgba(128,128,128,.3); border-radius: 12px; margin: 8px 0; background:#101014; }
-      .callout { border: 1px solid rgba(128,128,128,.3); border-left: 4px solid #6ab3f3; border-radius: 10px; padding: 12px 16px; margin: 18px 0; }
+      .callout { border-block: 1px solid var(--ink); padding: 14px 0; margin: 18px 0; }
       /* static snapshot of the bot's dashboard (recreated, not a live embed) */
       .dash { background:#101014; border:1px solid rgba(128,128,128,.3); border-radius:14px; padding:16px 16px 18px; margin:14px 0; color:#e9edf0; }
       .dash-top { display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
@@ -65,14 +65,14 @@
     <header class="site">
         <div class="wrap">
             <a href="../index.html" class="logo">brondijk.xyz</a>
-            <span class="logo-tag">builds useful tools, fast</span>
-            <nav>
-                <a href="../blog.html">blog</a>
-                <a href="../index.html#projects">projects</a>
-                <a href="../contact.html">contact</a>
-                <a href="https://github.com/brondijkxyz" target="_blank" rel="noopener noreferrer">github</a>
-                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+            <nav aria-label="Main">
+                <a href="../index.html#projects">Projects</a>
+                <a href="../blog.html">Blog</a>
+                <a href="../contact.html">Contact</a>
+                <a href="https://github.com/brondijkxyz">GitHub</a>
+                <a href="../family.html">Family</a>
             </nav>
+            <button class="theme-toggle" id="themeToggle" type="button">Dark</button>
         </div>
     </header>
 
@@ -205,6 +205,6 @@ wrote off <span class="r">-0.00300 ETH (~-$5.40)</span></div>
         </div>
     </footer>
 
-    <script src="../js/main.js"></script>
+    <script src="../js/main.js?v=9"></script>
 </body>
 </html>

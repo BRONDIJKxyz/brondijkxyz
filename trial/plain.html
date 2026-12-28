@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>brondijk.xyz: plain version (trial)</title>
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon/favicon-32x32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#111;--soft:#5c5c5c;--line:#d4d4d4;--red:#e5484d}
+.dark{color-scheme:dark;--bg:#111;--ink:#f1f1f1;--soft:#a6a6a6;--line:#3a3a3a}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 'Schibsted Grotesk',Helvetica,Arial,sans-serif;overflow-x:clip}
+img{display:block;width:100%;height:auto}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.18em}
+a:hover{text-decoration-color:var(--red);text-decoration-thickness:3px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.in{max-width:1240px;margin:auto;padding-inline:clamp(18px,4vw,48px)}
+header .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:24px;padding-block:14px}
+header b{font-size:19px}
+nav{display:flex;flex-wrap:wrap;gap:0 22px}
+nav a,nav button{display:flex;align-items:center;min-height:44px;font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:none;cursor:pointer}
+nav a:hover,nav button:hover{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(32px,4.5vw,54px);max-width:21em}
+h2{font-size:clamp(28px,3.4vw,42px)}
+h3{font-size:24px;margin-bottom:8px}
+.intro{padding-block:clamp(36px,6vw,84px) clamp(30px,4vw,56px)}
+.intro p{max-width:40em;margin-top:24px;font-size:19px}
+.globe{background:#0b0b0f;overflow:hidden;aspect-ratio:1200/536}
+.globe img{margin-top:-14.4%}
+.cap{padding-top:12px;color:var(--soft);font-size:15px}
+.work{padding-block:clamp(56px,8vw,112px)}
+.lead{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(22px,3vw,44px);align-items:end}
+.lead p,.pair p{margin-top:12px;max-width:36em}
+.shot{overflow:hidden;border:1px solid var(--line)}
+.taste{aspect-ratio:3/2}
+.taste img{width:170%;max-width:none;margin:-3% 0 0 -35%}
+.pair{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(22px,3vw,44px);margin-top:clamp(44px,6vw,84px);align-items:start}
+.pair .shot{margin-bottom:18px}
+.pool{aspect-ratio:775/360;background:#faf3e7}
+.pool img{width:142%;max-width:none}
+.rest{list-style:none;padding:0;margin-top:clamp(44px,6vw,84px);border-top:1px solid var(--ink)}
+.rest li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) minmax(0,2fr);gap:4px 24px;padding-block:16px;border-bottom:1px solid var(--line)}
+.rest span:last-child{color:var(--soft);text-align:right}
+.bot{background:var(--red);color:#111}
+.bot .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px clamp(24px,5vw,80px);padding-block:clamp(48px,7vw,96px);align-items:end}
+.bot p{margin-top:18px;max-width:34em}
+.bot a:hover{text-decoration-color:#111}
+.bot :focus-visible{outline-color:#111}
+.bot dl{display:grid;grid-template-columns:1fr auto;border-top:1px solid #111}
+.bot dt,.bot dd{padding-block:10px;border-bottom:1px solid #111}
+.bot dd{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.end{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px clamp(24px,5vw,80px);padding-block:clamp(56px,8vw,104px)}
+.end ul{list-style:none;padding:0;margin-top:22px}
+.end li{padding-block:12px}
+.end li a{font-size:21px;line-height:1.25}
+time{display:block;color:var(--soft);font-size:15px;margin-top:3px}
+#weeks{display:flex;align-items:flex-end;gap:2px;height:130px;margin-top:28px;border-bottom:1px solid var(--ink)}
+#weeks i{flex:1;background:var(--ink);min-height:1px}
+#sum{margin-top:12px}
+footer{border-top:1px solid var(--line)}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-block:24px}
+@media(max-width:760px){
+.lead,.pair,.bot .in,.end{grid-template-columns:minmax(0,1fr)}
+.rest li{grid-template-columns:minmax(0,1fr)}.rest span:last-child{text-align:left}
+.globe{aspect-ratio:1/1}.globe img{width:205%;max-width:none;margin:-31% 0 0 -88%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <b>brondijk.xyz</b>
+  <nav aria-label="Main"><a href="#projects">Projects</a><a href="../blog.html">Blog</a><a href="../contact.html">Contact</a><a href="https://github.com/brondijkxyz">GitHub</a><button id="theme" type="button">Dark</button></nav>
+</div></header>
+
+<main>
+<section class="in intro">
+  <h1>I’m Maarten. The sliders in our tasting software annoyed me, so I built our own.</h1>
+  <p>That happens a lot. There’s also an <a href="../wk-pool.html">office World Cup pool</a>, a <a href="../thousand-nights.html">reading list that takes 1,000 days</a> and a <a href="../blog/building-a-crypto-trading-bot.html">trading bot that loses money</a>. I build them with AI, usually quickly.</p>
+</section>
+
+<figure>
+  <div class="globe"><img src="../assets/projects/order-visualizer.jpg" width="1200" height="810" alt="Dark globe with coloured lines running from Amsterdam to order destinations across Europe and beyond"></div>
+  <figcaption class="in cap">Jimmy Joy orders leaving Amsterdam in 2025. City and postal code only. Map by Mapbox. <a href="https://www.linkedin.com/posts/maartenbrondijk_datavisualization-logistics-supplychain-activity-7412104459511562242-frBd">Watch it move on LinkedIn</a></figcaption>
+</figure>
+
+<section class="in work" id="projects">
+  <article class="lead">
+    <div class="shot taste"><img src="../assets/projects/taste-lab.jpg" width="1920" height="940" alt="Taste Lab: rating a blind sample from 0 to 10"></div>
+    <div>
+      <h2>Taste Lab</h2>
+      <p>Tap a score, leave a comment, done. We run our own tastings and shelf-life tests at Jimmy Joy with it, and stopped paying €5,000 a year for software.</p>
+      <p><a href="../taste-lab.html">How it came about</a><br><a href="https://jimmy-joy-sensory.vercel.app/demo">Try the demo</a></p>
+    </div>
+  </article>
+
+  <div class="pair">
+    <article>
+      <div class="shot pool"><img src="../assets/projects/wk-overview.jpg" width="775" height="431" loading="lazy" alt="World Cup pool during Paraguay against France"></div>
+      <h3><a href="../wk-pool.html">World Cup pool</a></h3>
+      <p>Scorito wanted €200 per group. This took about an hour to get live, and 30 colleagues joined.</p>
+    </article>
+    <article>
+      <div class="shot"><img src="../assets/projects/thousand-nights.jpg" width="1920" height="884" loading="lazy" alt="Thousand Nights: choose a story, essay or poem"></div>
+      <h3><a href="../thousand-nights.html">Thousand Nights</a></h3>
+      <p>One story, one essay and one poem a day, for 1,000 days. I was five texts in when I took this screenshot. 2,995 to go.</p>
+    </article>
+  </div>
+
+  <ul class="rest">
+    <li><a href="../claude-usage.html">Claude usage</a><span>Shows your Claude Code limits in the Mac menu bar</span><span>Open source</span></li>
+    <li><span>Stock dashboard</span><span>Tells us what runs out, and when</span><span>Internal</span></li>
+    <li><span>Master Insights</span><span>Daily revenue against the monthly target</span><span>Internal</span></li>
+    <li><a href="../flightvisualizer.html">Flightvisualizer</a><span>Flights on a world map</span><span>Python</span></li>
+    <li><a href="../taskflow.html">Taskflow</a><span>A small task manager with some automation</span><span>Web</span></li>
+    <li><a href="../sidequests.html">Side quests</a><span>Smaller experiments, including a squat coach</span><span>For fun</span></li>
+  </ul>
+</section>
+
+<section class="bot"><div class="in">
+  <div>
+    <h2>I gave a bot $100 to trade memecoins. It has about $60 left.</h2>
+    <p>I built it from my phone and ran it from Telegram. Most of the losses were scams, including a token that disappeared from my wallet three seconds after I bought it.</p>
+    <p><a href="../blog/building-a-crypto-trading-bot.html">Read what went wrong</a></p>
+  </div>
+  <dl><dt>Trades</dt><dd>34</dd><dt>Win rate</dt><dd>32%</dd><dt>Trading result</dt><dd>−16%</dd><dt>Lost to scams</dt><dd>−21%</dd></dl>
+</div></section>
+
+<section class="in end">
+  <div>
+    <h2>Blog</h2>
+    <ul>
+      <li><a href="../blog/coding-from-my-phone-with-pocketdev.html">Coding from my phone with pocketdev and Claude Code</a><time datetime="2026-07-08">8 July 2026</time></li>
+      <li><a href="../blog/setting-up-a-devbox-with-hetzner.html">Setting up a devbox with Hetzner</a><time datetime="2026-07-04">4 July 2026</time></li>
+      <li><a href="../blog/first-post.html">You’re the byproduct of what you prioritise</a><time datetime="2025-05-16">16 May 2025</time></li>
+    </ul>
+  </div>
+  <div>
+    <h2>GitHub</h2>
+    <div id="weeks" role="img" aria-label="Contributions per week over the last year"></div>
+    <p id="sum">Loading the last year…</p>
+    <p><a href="../git-activity.html">See two years of commits</a></p>
+  </div>
+</section>
+</main>
+
+<footer><div class="in"><span>Execution over perfection, just ship ASAP</span><a href="../contact.html">Send me a message</a></div></footer>
+
+<script>
+{
+const root=document.documentElement,btn=document.getElementById('theme');
+const label=()=>btn.textContent=root.classList.contains('dark')?'Light':'Dark';
+label();
+btn.onclick=()=>{const d=root.classList.toggle('dark');try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}label()};
+const box=document.getElementById('weeks'),sum=document.getElementById('sum');
+fetch('https://github-contributions-api.jogruber.de/v4/brondijkxyz?y=last',{signal:AbortSignal.timeout(12000)})
+.then(r=>{if(!r.ok)throw 0;return r.json()}).then(({contributions:days})=>{
+  const weeks=[];days.forEach((d,i)=>{const w=Math.floor(i/7);weeks[w]=(weeks[w]||0)+d.count});
+  const max=Math.max(...weeks,1);
+  box.replaceChildren(...weeks.map(n=>{const b=document.createElement('i');b.style.height=n/max*100+'%';return b}));
+  sum.textContent=weeks.reduce((a,b)=>a+b,0).toLocaleString('en')+' contributions in the last year, per week.';
+}).catch(()=>{box.hidden=true;box.style.display='none';sum.textContent='The chart didn’t load.'});
+}
+</script>
+</body>
+</html>

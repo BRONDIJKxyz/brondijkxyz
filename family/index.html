@@ -21,6 +21,7 @@
     .chat-status { padding-inline: 20px; } .chat-status:not(:empty) { padding-block: 8px; }
     .chat-form { display: flex; gap: 8px; padding: 14px 20px max(14px, env(safe-area-inset-bottom)); border-top: 1px solid var(--faint); } .chat-form textarea { flex: 1; resize: none; }
     .chat-open { min-height: 40px; padding: 6px 16px; font: 700 16px/1.2 var(--font-body); color: #111; background: var(--accent); border: 0; cursor: pointer; }
+    @media (max-width: 600px) { .open #themeToggle { display: none; } }
     @media (max-width: 900px) { .tree { position: relative; } .chat { position: absolute; inset: 0; } }
     #form { max-width: 640px; margin-top: 30px; } #form label { font-size: 20px; font-weight: 700; }
     .row { display: flex; gap: 10px; margin-top: 8px; }

@@ -1,0 +1,16 @@
+# Runs on the devbox next to Umami. Caddy forwards stats.brondijk.xyz/stamboom/* to it.
+# .env (server only) holds FAMILY_ANTHROPIC_KEY and CHAT_TOKEN.
+services:
+  family-chat:
+    build: .
+    env_file: .env
+    restart: unless-stopped
+    read_only: true
+    mem_limit: 256m
+    networks: [umami_default]
+    logging:
+      options: { max-size: "5m", max-file: "2" }
+
+networks:
+  umami_default:
+    external: true

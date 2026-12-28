@@ -8,7 +8,19 @@
     <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('pre-dark');}catch(e){}</script>
     <style>html.pre-dark body{background:#111;color:#f1f1f1;}
     .open, .open body { height: 100%; } .open body { display: flex; flex-direction: column; }
-    .open iframe { flex: 1; width: 100%; min-height: 0; border: 0; background: #fff; }
+    .tree { flex: 1; display: flex; min-height: 0; } .tree iframe { flex: 1; width: 100%; border: 0; background: #fff; }
+    .chat { flex: 0 0 420px; display: flex; flex-direction: column; border-left: 1px solid var(--faint); background: var(--bg); }
+    .chat-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; border-bottom: 1px solid var(--faint); } .chat-head h2 { font-size: 22px; }
+    .chat-close, .chat-person, .chat-examples button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+    .chat-close { min-height: 44px; } .chat-examples { display: grid; margin-block: 10px 18px; } .chat-examples button { min-height: 44px; padding-block: 8px; }
+    .chat-person:hover, .chat-examples button:hover, .chat-close:hover { text-decoration-color: var(--accent); text-decoration-thickness: 3px; }
+    .chat-log { flex: 1; overflow-y: auto; padding: 18px 20px; overflow-wrap: anywhere; } .chat-note { color: var(--muted); font-size: 15px; }
+    .chat-mine { font-weight: 700; margin-bottom: 8px; padding-top: 18px; border-top: 1px solid var(--ink); } .chat-mine:first-child { border: 0; padding-top: 0; }
+    .chat-answer { margin-bottom: 24px; } .chat-answer p, .chat-answer ul { margin-bottom: 10px; } .chat-answer ul { padding-left: 1.2em; }
+    .chat-status { padding-inline: 20px; } .chat-status:not(:empty) { padding-block: 8px; }
+    .chat-form { display: flex; gap: 8px; padding: 14px 20px max(14px, env(safe-area-inset-bottom)); border-top: 1px solid var(--faint); } .chat-form textarea { flex: 1; resize: none; }
+    .chat-open { min-height: 40px; padding: 6px 16px; font: 700 16px/1.2 var(--font-body); color: #111; background: var(--accent); border: 0; cursor: pointer; }
+    @media (max-width: 900px) { .tree { position: relative; } .chat { position: absolute; inset: 0; } }
     #form { max-width: 640px; margin-top: 30px; } #form label { font-size: 20px; font-weight: 700; }
     .row { display: flex; gap: 10px; margin-top: 8px; }
     .row input { flex: 1; min-height: 68px; padding: 12px 18px; font-size: 22px; }
@@ -51,6 +63,7 @@
     </main>
 
     <script src="js/main.js?v=9"></script>
+    <script src="js/family-chat.js?v=1"></script>
     <script>
     // assets/family.bin = salt (16 bytes) + iv (12) + AES-256-GCM(gzip(html)).
     // Made by scripts/encrypt_family.mjs. Never commit the readable version.
@@ -81,8 +94,10 @@
             const html = await new Response(new Blob([zipped]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
             const frame = document.createElement('iframe');
             frame.title = 'Stamboom'; frame.srcdoc = html;
+            frame.onload = () => familyChat(frame);
+            const tree = document.createElement('div'); tree.className = 'tree'; tree.append(frame);
             $('pw').value = ''; $('gate').hidden = true;
-            document.documentElement.classList.add('open'); document.body.append(frame);
+            document.documentElement.classList.add('open'); document.body.append(tree);
         } catch (err) {
             $('msg').textContent = err.name === 'OperationError' ? 'Dat wachtwoord klopt niet.' : 'Laden is niet gelukt. Probeer het opnieuw.';
             $('pw').select();

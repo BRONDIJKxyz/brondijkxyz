@@ -1,7 +1,7 @@
 // Encrypts private/family.html into assets/family.bin, which family.html opens with a password.
 // Usage: node scripts/encrypt_family.mjs [password file]
 // Without a password file it asks for the password in the terminal.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { webcrypto as crypto } from 'node:crypto';
 import readline from 'node:readline';
@@ -26,6 +26,10 @@ if (!passwordFile && password !== await ask('Again: ')) { console.error('The pas
 const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
 const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
 const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 1000000 }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt']);
-const data = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, gzipSync(readFileSync(root + 'private/family.html'), { level: 9 }));
+// The chat token travels inside the encrypted tree, so only people with the password have it.
+const tokenFile = root + 'private/chat-token.txt';
+let html = readFileSync(root + 'private/family.html', 'utf8');
+if (existsSync(tokenFile)) html = html.replace('<meta charset="UTF-8">', m => m + `<meta name="chat-token" content="${clean(readFileSync(tokenFile, 'utf8'))}">`);
+const data = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, gzipSync(html, { level: 9 }));
 writeFileSync(root + 'assets/family.bin', Buffer.concat([salt, iv, Buffer.from(data)]));
 console.log('Written: assets/family.bin');

@@ -135,7 +135,7 @@ async function answer(req, ip, cors, ownTree) {
   const client = new Anthropic({ apiKey, baseURL: process.env.CHAT_API_URL || 'https://api.anthropic.com' });
   const today = new Date().toLocaleDateString('nl-NL', { timeZone: 'Europe/Amsterdam', dateStyle: 'long' });
   const stream = client.beta.messages.stream({
-    model: 'claude-opus-5-6',
+    model: 'claude-sonnet-5-6',
     max_tokens: 8000,
     output_config: { effort: 'low' },
     betas: ['server-side-fallback-2026-07-01'],

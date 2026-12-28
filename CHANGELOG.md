@@ -2,6 +2,8 @@
 
 ## 2026-12-28: Own server
 
+- New homepage intro and share image: the site is for sharing things and hosting small projects.
+- The family chat uses Claude Sonnet 5.6 instead of Opus 5.6, at half the price.
 - The site can run on the devbox: Caddy serves it and a timer publishes `main` every minute (`server/`). DNS still has to be switched.
 - Added `/family/`, with a login on the server and a chat about the family tree. The tree is stored on the server only.
 - `family.html`, `assets/family.bin` and the old chat route stay until brondijk.xyz points at the server.

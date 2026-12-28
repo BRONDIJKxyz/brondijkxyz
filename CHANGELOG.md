@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-28: Own server
+
+- The site can run on the devbox: Caddy serves it and a timer publishes `main` every minute (`server/`). DNS still has to be switched.
+- Added `/family/`, with a login on the server and a chat about the family tree. The tree is stored on the server only.
+- `family.html`, `assets/family.bin` and the old chat route stay until brondijk.xyz points at the server.
+
 ## 2026-12-28: New design
 
 - Restyled the homepage and all project, blog and utility pages: white, one typeface, plain links, header that stays in view.

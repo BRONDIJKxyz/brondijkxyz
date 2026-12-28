@@ -14,27 +14,28 @@
 :root{color-scheme:light;--bg:#fff;--ink:#111;--soft:#5c5c5c;--line:#d4d4d4;--red:#e5484d}
 .dark{color-scheme:dark;--bg:#111;--ink:#f1f1f1;--soft:#a6a6a6;--line:#3a3a3a}
 *{box-sizing:border-box;min-width:0;margin:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{background:var(--bg);color:var(--ink);font:17px/1.5 'Schibsted Grotesk',Helvetica,Arial,sans-serif;overflow-x:clip}
 img{display:block;width:100%;height:auto}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.18em}
 a:hover{text-decoration-color:var(--red);text-decoration-thickness:3px}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .in{max-width:1240px;margin:auto;padding-inline:clamp(18px,4vw,48px)}
-header .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:24px;padding-block:14px}
-header b{font-size:19px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:24px;padding-block:8px}
+header b a{font-size:19px;text-decoration:none}
 nav{display:flex;flex-wrap:wrap;gap:0 22px}
 nav a,nav button{display:flex;align-items:center;min-height:44px;font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:none;cursor:pointer}
 nav a:hover,nav button:hover{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px}
 h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
-h1{font-size:clamp(32px,4.5vw,54px);max-width:21em}
+h1{font-size:clamp(32px,4vw,50px)}
 h2{font-size:clamp(28px,3.4vw,42px)}
 h3{font-size:24px;margin-bottom:8px}
-.intro{padding-block:clamp(36px,6vw,84px) clamp(30px,4vw,56px)}
-.intro p{max-width:40em;margin-top:24px;font-size:19px}
-.globe{background:#0b0b0f;overflow:hidden;aspect-ratio:1200/536}
-.globe img{margin-top:-14.4%}
-.cap{padding-top:12px;color:var(--soft);font-size:15px}
+.intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px clamp(24px,5vw,72px);align-items:center;padding-block:clamp(32px,5vw,72px)}
+.intro p{max-width:34em;margin-top:22px;font-size:19px}
+.globe{position:relative;background:#0b0b0f;overflow:hidden;aspect-ratio:1/.86}
+.globe img{width:218%;max-width:none;margin:-34% 0 0 -96%}
+figcaption{padding-top:12px;font-size:16px}
 .work{padding-block:clamp(56px,8vw,112px)}
 .lead{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(22px,3vw,44px);align-items:end}
 .lead p,.pair p{margin-top:12px;max-width:36em}
@@ -43,7 +44,7 @@ h3{font-size:24px;margin-bottom:8px}
 .taste img{width:170%;max-width:none;margin:-3% 0 0 -35%}
 .pair{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(22px,3vw,44px);margin-top:clamp(44px,6vw,84px);align-items:start}
 .pair .shot{margin-bottom:18px}
-.pool{aspect-ratio:775/360;background:#faf3e7}
+.pool{aspect-ratio:2.15;background:#faf3e7}
 .pool img{width:142%;max-width:none}
 .rest{list-style:none;padding:0;margin-top:clamp(44px,6vw,84px);border-top:1px solid var(--ink)}
 .rest li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) minmax(0,2fr);gap:4px 24px;padding-block:16px;border-bottom:1px solid var(--line)}
@@ -69,27 +70,32 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24p
 @media(max-width:760px){
 .lead,.pair,.bot .in,.end{grid-template-columns:minmax(0,1fr)}
 .rest li{grid-template-columns:minmax(0,1fr)}.rest span:last-child{text-align:left}
-.globe{aspect-ratio:1/1}.globe img{width:205%;max-width:none;margin:-31% 0 0 -88%}
+.intro{grid-template-columns:minmax(0,1fr)}
+header nav{width:100%;justify-content:space-between;gap:0;font-size:16px}
+header b a{display:flex;align-items:center;min-height:40px}
+#theme{position:absolute;right:clamp(18px,4vw,48px);top:6px}
+html{scroll-padding-top:110px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
-<body>
+<body id="top">
 <header><div class="in">
-  <b>brondijk.xyz</b>
-  <nav aria-label="Main"><a href="#projects">Projects</a><a href="../blog.html">Blog</a><a href="../contact.html">Contact</a><a href="https://github.com/brondijkxyz">GitHub</a><button id="theme" type="button">Dark</button></nav>
+  <b><a href="#top">brondijk.xyz</a></b>
+  <nav aria-label="Main"><a href="#projects">Projects</a><a href="../blog.html">Blog</a><a href="../contact.html">Contact</a><a href="https://github.com/brondijkxyz">GitHub</a><a href="../family.html">Family</a><button id="theme" type="button">Dark</button></nav>
 </div></header>
 
 <main>
 <section class="in intro">
-  <h1>I’m Maarten. The sliders in our tasting software annoyed me, so I built our own.</h1>
-  <p>That happens a lot. There’s also an <a href="../wk-pool.html">office World Cup pool</a>, a <a href="../thousand-nights.html">reading list that takes 1,000 days</a> and a <a href="../blog/building-a-crypto-trading-bot.html">trading bot that loses money</a>. I build them with AI, usually quickly.</p>
+  <div>
+    <h1>The sliders in our tasting software <span style="white-space:nowrap">annoyed me,</span> so I built our own.</h1>
+    <p>That happens a lot. There’s also an <a href="../wk-pool.html">office World Cup pool</a>, a <a href="../thousand-nights.html">reading list that takes 1,000 days</a> and a <a href="../blog/building-a-crypto-trading-bot.html">trading bot that loses money</a>. I build them with AI, usually quickly.</p>
+  </div>
+  <figure>
+    <div class="globe"><img src="../assets/projects/order-visualizer.jpg" width="1200" height="810" alt="Map of Europe with coloured lines running from Amsterdam to order destinations"></div>
+    <figcaption>Every line is a Jimmy Joy order that left Amsterdam in 2025. <a href="https://www.linkedin.com/posts/maartenbrondijk_datavisualization-logistics-supplychain-activity-7412104459511562242-frBd">Watch it move on LinkedIn</a>. Map by Mapbox.</figcaption>
+  </figure>
 </section>
-
-<figure>
-  <div class="globe"><img src="../assets/projects/order-visualizer.jpg" width="1200" height="810" alt="Dark globe with coloured lines running from Amsterdam to order destinations across Europe and beyond"></div>
-  <figcaption class="in cap">Jimmy Joy orders leaving Amsterdam in 2025. City and postal code only. Map by Mapbox. <a href="https://www.linkedin.com/posts/maartenbrondijk_datavisualization-logistics-supplychain-activity-7412104459511562242-frBd">Watch it move on LinkedIn</a></figcaption>
-</figure>
 
 <section class="in work" id="projects">
   <article class="lead">
@@ -145,7 +151,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24p
   <div>
     <h2>GitHub</h2>
     <div id="weeks" role="img" aria-label="Contributions per week over the last year"></div>
-    <p id="sum">Loading the last year…</p>
+    <p id="sum" aria-live="polite">Loading the last year…</p>
     <p><a href="../git-activity.html">See two years of commits</a></p>
   </div>
 </section>

@@ -41,3 +41,6 @@ yarn-error.log
 # OS specific
 .DS_Store
 Thumbs.db
+
+# Family tree source: only the encrypted family.html may be committed
+private/

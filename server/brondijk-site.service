@@ -1,0 +1,6 @@
+[Unit]
+Description=Publish brondijk.xyz from GitHub
+
+[Service]
+Type=oneshot
+ExecStart=%h/projects/brondijk-site/deploy.sh

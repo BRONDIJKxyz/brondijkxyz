@@ -1,9 +1,12 @@
-// Answers questions about the family tree. Holds the API key; stores no family data.
-// The page sends the tree text along. CHAT_TOKEN sits inside the encrypted tree,
-// so only someone who opened the tree with the password can call this.
+// Login, tree and questions for brondijk.xyz/family/. The readable tree and the API key
+// exist only on the server (data/family.html and .env), never in the repo.
+// The old route (stats.brondijk.xyz/stamboom/ask, with CHAT_TOKEN) serves the encrypted
+// page on GitHub Pages and can go once brondijk.xyz points at the server.
 import Anthropic from '@anthropic-ai/sdk';
-import { createHash, timingSafeEqual } from 'node:crypto';
+import { createHash, createHmac, scrypt, timingSafeEqual } from 'node:crypto';
+import { readFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
+import { gzipSync } from 'node:zlib';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 
@@ -31,7 +34,78 @@ function limited(ip) {
   return false;
 }
 
+// The tree file is read again when it changes.
+const TREE_FILE = process.env.TREE_FILE || '/data/family.html';
+let cached;
+function family() {
+  const { mtimeMs } = statSync(TREE_FILE);
+  if (cached?.mtimeMs !== mtimeMs) {
+    const html = readFileSync(TREE_FILE, 'utf8');
+    const tag = html.match(/<script[^>]*id="?db"?[^>]*>/), from = tag.index + tag[0].length;
+    cached = { mtimeMs, zipped: gzipSync(html), text: treeText(JSON.parse(html.slice(from, html.indexOf('</script>', from)))) };
+  }
+  return cached;
+}
+function treeText({ P, S }) {
+  const who = ids => (ids || []).filter(i => P[i]).map(i => `${P[i].n} #${i}`).join(', ');
+  const line = parts => parts.filter(p => p && !/: $/.test(p)).join(' | ');
+  const people = Object.values(P).map(p => line([
+    `#${p.i} ${p.n}`, p.alias && `ook: ${p.alias}`,
+    `geboren: ${[p.b, p.l].filter(Boolean).join(', ')}`, p.bap && `gedoopt: ${[p.bap, p.bapPlace].filter(Boolean).join(', ')}`,
+    `overleden: ${[p.d, p.q].filter(Boolean).join(', ') || (p.deceased ? 'ja, datum onbekend' : '')}`, `beroep: ${p.j || ''}`,
+    p.prob && 'koppeling met ouders is waarschijnlijk, niet zeker',
+    `ouders: ${who(p.pa)}`, `partners: ${who(p.sp)}`, `kinderen: ${who(p.ch)}`, p.note && `notitie: ${p.note}`]));
+  const sources = Object.values(S).map(s => line([s.title, s.date, s.place, s.desc, s.archive, `personen: ${(s.ids || []).map(i => '#' + i).join(' ')}`]));
+  return `PERSONEN (datums zijn dag-maand-jaar)\n${people.join('\n')}\n\nBRONNEN\n${sources.join('\n')}`;
+}
+
+// FAMILY_PASSWORD_HASH = salt.hash (hex, scrypt). The session cookie is an expiry date signed
+// with a key that includes that hash, so a new password logs everyone out.
+const DAYS = 30;
+const sign = expiry => createHmac('sha256', process.env.SESSION_SECRET + process.env.FAMILY_PASSWORD_HASH).update(String(expiry)).digest('hex');
+const cookie = (value, age) => ({ 'Set-Cookie': `family=${value}; Path=/family; Max-Age=${age}; HttpOnly; Secure; SameSite=Strict` });
+function loggedIn(req) {
+  const [, expiry, mac] = (req.headers.get('cookie') || '').match(/(?:^|; )family=(\d+)\.([0-9a-f]{64})(?:;|$)/) || [];
+  return Boolean(mac) && Number(expiry) > Date.now() && timingSafeEqual(hash(mac), hash(sign(expiry)));
+}
+const attempts = new Map(); let checking = 0;
+async function login(req, ip) {
+  const now = Date.now(), tries = (attempts.get(ip) || []).filter(t => now - t < 15 * 60_000);
+  if (attempts.size > 5000) attempts.clear();
+  if (tries.length >= 10 || checking >= 3) return text('Te veel pogingen', 429);
+  let password;
+  try { ({ password } = await req.json()); } catch { /* handled below */ }
+  if (typeof password !== 'string' || password.length > 500) return text('Ongeldig', 400);
+  attempts.set(ip, [...tries, now]); checking++;
+  try {
+    const [salt, want] = process.env.FAMILY_PASSWORD_HASH.split('.').map(h => Buffer.from(h, 'hex'));
+    const got = await new Promise((ok, no) => scrypt(password.trim().normalize('NFC'), salt, want.length, { N: 32768, r: 8, p: 1, maxmem: 64 << 20 }, (e, k) => e ? no(e) : ok(k)));
+    if (!timingSafeEqual(got, want)) return text('Onjuist wachtwoord', 401);
+  } finally { checking--; }
+  attempts.delete(ip);
+  const expiry = Date.now() + DAYS * 86_400_000;
+  return new Response(null, { status: 204, headers: cookie(expiry + '.' + sign(expiry), DAYS * 86_400) });
+}
+
+async function familyRoute(req, ip, path) {
+  if (!process.env.FAMILY_PASSWORD_HASH || !process.env.SESSION_SECRET) return text('Niet ingesteld', 503);
+  const route = req.method + ' ' + path;
+  if (route === 'POST /family/login') return login(req, ip);
+  if (route === 'POST /family/logout') return new Response(null, { status: 204, headers: cookie('', 0) });
+  if (!loggedIn(req)) return text('Geen toegang', 401);
+  if (route === 'GET /family/session') return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
+  if (route === 'GET /family/tree') return new Response(family().zipped, { headers: { 'Content-Encoding': 'gzip', 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex', 'X-Frame-Options': 'SAMEORIGIN' } });
+  if (route === 'GET /family/ask') return process.env.FAMILY_ANTHROPIC_KEY ? text('ok', 200) : text('Niet ingesteld', 503);
+  if (route === 'POST /family/ask') return answer(req, ip, {}, family().text);
+  return text('Niet gevonden', 404);
+}
+
 async function handle(req, ip) {
+  const url = new URL(req.url);
+  if (url.pathname.startsWith('/family/')) return familyRoute(req, ip, url.pathname);
+  // Caddy asks this before requesting a certificate.
+  if (url.pathname === '/tls-ok') return text('', ['brondijk.xyz', 'www.brondijk.xyz'].includes(url.searchParams.get('domain')) ? 200 : 403);
+
   const origin = req.headers.get('origin');
   const allowed = [...ORIGINS, ...(process.env.EXTRA_ORIGIN ? [process.env.EXTRA_ORIGIN] : [])];
   const cors = { Vary: 'Origin', ...(allowed.includes(origin) && { 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Headers': 'authorization, content-type', 'Access-Control-Allow-Methods': 'GET, POST' }) };
@@ -42,9 +116,15 @@ async function handle(req, ip) {
   if (req.method === 'GET') return text('ok', 200, cors);
   if (req.method !== 'POST') return text('Niet toegestaan', 405, cors);
   if (!timingSafeEqual(hash(req.headers.get('authorization') || ''), hash('Bearer ' + secret))) return text('Geen toegang', 401, cors);
+  return answer(req, ip, cors);
+}
 
+// ownTree: the server's copy. Without it the page sent the tree along (old route).
+async function answer(req, ip, cors, ownTree) {
+  const { FAMILY_ANTHROPIC_KEY: apiKey } = process.env;
+  if (!apiKey) return text('Niet ingesteld', 503, cors);
   let tree, messages;
-  try { ({ tree, messages } = await req.json()); } catch { return text('Ongeldige vraag', 400, cors); }
+  try { ({ tree, messages } = await req.json()); if (ownTree) tree = ownTree; } catch { return text('Ongeldige vraag', 400, cors); }
   const valid = typeof tree === 'string' && tree.length < 600_000 && Array.isArray(messages) && messages.length > 0 && messages.length < 40
     && messages.every((m, i) => m?.role === (i % 2 ? 'assistant' : 'user') && typeof m.content === 'string' && m.content.trim() && m.content.length < 20_000)
     && messages.at(-1).role === 'user';
@@ -99,7 +179,7 @@ createServer(async (req, res) => {
     const hasBody = req.method === 'POST';
     // Caddy appends the real visitor address as the last entry.
     const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress).split(',').at(-1).trim();
-    const headers = Object.fromEntries(['origin', 'authorization', 'content-type'].filter(h => req.headers[h]).map(h => [h, req.headers[h]]));
+    const headers = Object.fromEntries(['origin', 'authorization', 'content-type', 'cookie'].filter(h => req.headers[h]).map(h => [h, req.headers[h]]));
     const answer = await handle(new Request('http://local' + req.url, { method: req.method, headers, ...(hasBody && { body: Readable.toWeb(req), duplex: 'half' }) }), ip);
     res.writeHead(answer.status, Object.fromEntries(answer.headers));
     if (answer.body) await pipeline(Readable.fromWeb(answer.body), res); else res.end();

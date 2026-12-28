@@ -1,11 +1,13 @@
-# Runs on the devbox next to Umami. Caddy forwards stats.brondijk.xyz/stamboom/* to it.
-# .env (server only) holds FAMILY_ANTHROPIC_KEY and CHAT_TOKEN.
+# Runs on the devbox next to Umami. Caddy forwards brondijk.xyz/family/* to it (server/Caddyfile).
+# Server only: .env (FAMILY_ANTHROPIC_KEY, CHAT_TOKEN, SESSION_SECRET, FAMILY_PASSWORD_HASH)
+# and data/family.html. Both are filled by scripts/publish_family.sh.
 services:
   family-chat:
     build: .
     env_file: .env
     restart: unless-stopped
     read_only: true
+    volumes: [./data:/data:ro]
     mem_limit: 256m
     networks: [umami_default]
     logging:

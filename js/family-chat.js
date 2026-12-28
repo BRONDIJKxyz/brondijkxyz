@@ -1,9 +1,10 @@
-// Question panel next to the opened family tree. Loaded by family.html after decryption.
-function familyChat(frame) {
-    const API = 'https://stats.brondijk.xyz/stamboom/ask';
+// Question panel next to the opened family tree. On /family/ the login cookie gives access and the
+// server has the tree (api is set); on the encrypted family.html the tree text and a token go along.
+function familyChat(frame, api) {
+    const API = api || 'https://stats.brondijk.xyz/stamboom/ask';
     const doc = frame.contentDocument;
     const token = doc.querySelector('meta[name="chat-token"]')?.content;
-    if (!token) return;
+    if (!token && !api) return;
 
     function treeText() {
         const { P, S } = JSON.parse(doc.getElementById('db').textContent);
@@ -72,8 +73,9 @@ function familyChat(frame) {
         log.append(mine, answer); status.textContent = 'Zoekt in de stamboom…'; mine.scrollIntoView({ block: 'start' });
         let full = '', done = false;
         try {
-            tree ??= treeText();
-            const res = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify({ tree, messages: [...messages, { role: 'user', content: q }].slice(-21) }) });
+            if (!api) tree ??= treeText();
+            const res = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(!api && { Authorization: 'Bearer ' + token }) }, body: JSON.stringify({ tree, messages: [...messages, { role: 'user', content: q }].slice(-21) }) });
+            if (res.status === 401) throw new Error('Je bent uitgelogd. Ververs de pagina en log opnieuw in.');
             if (!res.ok) throw new Error(res.status === 429 ? 'Dat waren veel vragen achter elkaar. Wacht een minuut.' : 'Vragen stellen lukt nu niet. Probeer het later nog eens.');
             const reader = res.body.pipeThrough(new TextDecoderStream()).getReader(); let rest = '';
             for (;;) {

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <title>Familie | brondijk.xyz</title>
+    <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('pre-dark');}catch(e){}</script>
+    <style>html.pre-dark body{background:#111;color:#f1f1f1;}
+    .open, .open body { height: 100%; } .open body { display: flex; flex-direction: column; }
+    .tree { flex: 1; display: flex; min-height: 0; } .tree iframe { flex: 1; width: 100%; border: 0; background: #fff; }
+    .tree { position: relative; } .tree-wait { position: absolute; bottom: 20px; left: 20px; padding: 8px 14px; background: var(--bg); color: var(--ink); }
+    .chat { flex: 0 0 420px; display: flex; flex-direction: column; border-left: 1px solid var(--faint); background: var(--bg); }
+    .chat-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; border-bottom: 1px solid var(--faint); } .chat-head h2 { font-size: 22px; }
+    .chat-close, .chat-person, .chat-examples button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+    .chat-close { min-height: 44px; } .chat-examples { display: grid; margin-block: 10px 18px; } .chat-examples button { min-height: 44px; padding-block: 8px; }
+    .chat-person:hover, .chat-examples button:hover, .chat-close:hover { text-decoration-color: var(--accent); text-decoration-thickness: 3px; }
+    .chat-log { flex: 1; overflow-y: auto; padding: 18px 20px; overflow-wrap: anywhere; } .chat-note { color: var(--muted); font-size: 15px; }
+    .chat-mine { font-weight: 700; margin-bottom: 8px; padding-top: 18px; border-top: 1px solid var(--ink); } .chat-mine:first-child { border: 0; padding-top: 0; }
+    .chat-answer { margin-bottom: 24px; } .chat-answer p, .chat-answer ul { margin-bottom: 10px; } .chat-answer ul { padding-left: 1.2em; }
+    .chat-status { padding-inline: 20px; } .chat-status:not(:empty) { padding-block: 8px; }
+    .chat-form { display: flex; gap: 8px; padding: 14px 20px max(14px, env(safe-area-inset-bottom)); border-top: 1px solid var(--faint); } .chat-form textarea { flex: 1; resize: none; }
+    .chat-open { min-height: 40px; padding: 6px 16px; font: 700 16px/1.2 var(--font-body); color: #111; background: var(--accent); border: 0; cursor: pointer; }
+    @media (max-width: 900px) { .tree { position: relative; } .chat { position: absolute; inset: 0; } }
+    #form { max-width: 640px; margin-top: 30px; } #form label { font-size: 20px; font-weight: 700; }
+    .row { display: flex; gap: 10px; margin-top: 8px; }
+    .row input { flex: 1; min-height: 68px; padding: 12px 18px; font-size: 22px; }
+    .row button { min-height: 68px; padding: 12px 40px; font-size: 22px; justify-content: center; }
+    @media (max-width: 600px) { .row { flex-direction: column; } .row input { flex: none; } } [hidden] { display: none !important; }</style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/site.css?v=9">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
+    <link rel="manifest" href="/assets/favicon/site.webmanifest">
+    <link rel="shortcut icon" href="/assets/favicon/favicon.ico">
+</head>
+<body>
+    <header class="site">
+        <div class="wrap">
+            <a href="/index.html" class="logo">brondijk.xyz</a>
+            <nav aria-label="Main">
+                <a href="/index.html#projects">Projects</a>
+                <a href="/blog.html">Blog</a>
+                <a href="/contact.html">Contact</a>
+                <a href="https://github.com/brondijkxyz">GitHub</a>
+                <a href="/family/">Family</a>
+            </nav>
+            <button class="theme-toggle" id="themeToggle" type="button">Dark</button>
+        </div>
+    </header>
+
+    <main class="wrap message" id="gate">
+        <h1>Familie</h1>
+        <p>Deze pagina is alleen voor familie.</p>
+        <form id="form">
+            <label for="pw">Wachtwoord</label>
+            <div class="row"><input id="pw" type="password" autocomplete="current-password" required><button class="button" id="go">Openen</button></div>
+            <p id="msg" role="status"></p>
+        </form>
+        <noscript><p>Zet JavaScript aan om deze pagina te openen.</p></noscript>
+    </main>
+
+    <script src="/js/main.js?v=9"></script>
+    <script src="/js/family-chat.js?v=2"></script>
+    <script>
+    // Login and tree come from the server (family-chat/server.mjs). Nothing private is in this file.
+    {
+    const $ = id => document.getElementById(id);
+    function openTree() {
+        const frame = document.createElement('iframe');
+        frame.title = 'Stamboom'; frame.src = '/family/tree';
+        const wait = document.createElement('p');
+        wait.className = 'tree-wait'; wait.textContent = 'Stamboom laden…'; wait.setAttribute('role', 'status');
+        frame.onload = () => { wait.remove(); if (frame.contentDocument?.getElementById('db')) familyChat(frame, '/family/ask'); };
+        const tree = document.createElement('div'); tree.className = 'tree'; tree.append(frame, wait);
+        const out = document.createElement('button');
+        out.type = 'button'; out.className = 'theme-toggle'; out.textContent = 'Uitloggen';
+        out.onclick = async () => { await fetch('/family/logout', { method: 'POST' }); location.reload(); };
+        $('themeToggle').before(out);
+        $('pw').value = ''; $('gate').hidden = true;
+        document.documentElement.classList.add('open'); document.body.append(tree);
+    }
+    $('form').onsubmit = async e => {
+        e.preventDefault(); $('go').disabled = true; $('msg').textContent = 'Openen…';
+        try {
+            const res = await fetch('/family/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: $('pw').value }) });
+            if (res.ok) openTree();
+            else { $('msg').textContent = res.status === 401 ? 'Dat wachtwoord klopt niet.' : res.status === 429 ? 'Te veel pogingen. Wacht een kwartier.' : 'Inloggen lukt nu niet. Probeer het later nog eens.'; $('pw').select(); }
+        } catch { $('msg').textContent = 'Geen verbinding. Probeer het opnieuw.'; }
+        $('go').disabled = false;
+    };
+    // Still logged in from last time?
+    fetch('/family/session').then(r => { if (r.status === 204) openTree(); }).catch(() => {});
+    }
+    </script>
+</body>
+</html>

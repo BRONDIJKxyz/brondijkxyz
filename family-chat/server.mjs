@@ -60,9 +60,10 @@ function treeText({ P, S }) {
 }
 
 // FAMILY_PASSWORD_HASH = salt.hash (hex, scrypt). The session cookie is an expiry date signed
-// with a key that includes that hash, so a new password logs everyone out.
+// with a key that includes both hashes, so a new password or link logs everyone out.
+// FAMILY_LINK_HASH = sha256 of the code in the secret link (/family/#code).
 const DAYS = 30;
-const sign = expiry => createHmac('sha256', process.env.SESSION_SECRET + process.env.FAMILY_PASSWORD_HASH).update(String(expiry)).digest('hex');
+const sign = expiry => createHmac('sha256', process.env.SESSION_SECRET + process.env.FAMILY_PASSWORD_HASH + (process.env.FAMILY_LINK_HASH || '')).update(String(expiry)).digest('hex');
 const cookie = (value, age) => ({ 'Set-Cookie': `family=${value}; Path=/family; Max-Age=${age}; HttpOnly; Secure; SameSite=Strict` });
 function loggedIn(req) {
   const [, expiry, mac] = (req.headers.get('cookie') || '').match(/(?:^|; )family=(\d+)\.([0-9a-f]{64})(?:;|$)/) || [];
@@ -73,15 +74,19 @@ async function login(req, ip) {
   const now = Date.now(), tries = (attempts.get(ip) || []).filter(t => now - t < 15 * 60_000);
   if (attempts.size > 5000) attempts.clear();
   if (tries.length >= 10 || checking >= 3) return text('Te veel pogingen', 429);
-  let password;
-  try { ({ password } = await req.json()); } catch { /* handled below */ }
-  if (typeof password !== 'string' || password.length > 500) return text('Ongeldig', 400);
-  attempts.set(ip, [...tries, now]); checking++;
-  try {
+  let password, code;
+  try { ({ password, code } = await req.json()); } catch { /* handled below */ }
+  const byLink = typeof code === 'string' && code.length < 200;
+  if (!byLink && (typeof password !== 'string' || password.length > 500)) return text('Ongeldig', 400);
+  attempts.set(ip, [...tries, now]);
+  if (byLink) {
+    const want = Buffer.from(process.env.FAMILY_LINK_HASH || '', 'hex');
+    if (want.length !== 32 || !timingSafeEqual(hash(code), want)) return text('Link werkt niet', 401);
+  } else { checking++; try {
     const [salt, want] = process.env.FAMILY_PASSWORD_HASH.split('.').map(h => Buffer.from(h, 'hex'));
     const got = await new Promise((ok, no) => scrypt(password.trim().normalize('NFC'), salt, want.length, { N: 32768, r: 8, p: 1, maxmem: 64 << 20 }, (e, k) => e ? no(e) : ok(k)));
     if (!timingSafeEqual(got, want)) return text('Onjuist wachtwoord', 401);
-  } finally { checking--; }
+  } finally { checking--; } }
   attempts.delete(ip);
   const expiry = Date.now() + DAYS * 86_400_000;
   return new Response(null, { status: 204, headers: cookie(expiry + '.' + sign(expiry), DAYS * 86_400) });

@@ -94,8 +94,24 @@
         $('go').disabled = false;
     };
     $('go').disabled = false; // off until now, so the form can't be sent before this script runs
-    // Still logged in from last time?
-    fetch('/family/session').then(r => { if (r.status === 204) openTree(); }).catch(() => {});
+    // Secret family link: /family/#code. The part after # never reaches the server logs.
+    async function useLink() {
+        const code = location.hash.slice(1);
+        if (!code) return false;
+        history.replaceState(null, '', location.pathname);
+        if (document.querySelector('.tree')) return true;
+        $('msg').textContent = 'Openen…';
+        const res = await fetch('/family/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code }) });
+        if (res.ok) { openTree(); return true; }
+        $('msg').textContent = res.status === 429 ? 'Te veel pogingen. Wacht een kwartier.' : 'Deze link werkt niet. Vraag een nieuwe of gebruik het wachtwoord.';
+        return false;
+    }
+    addEventListener('hashchange', () => useLink().catch(() => { $('msg').textContent = 'Geen verbinding. Probeer het opnieuw.'; }));
+    // Still logged in from last time? Otherwise try the link.
+    fetch('/family/session').then(r => {
+        if (r.status !== 204) return useLink();
+        history.replaceState(null, '', location.pathname); openTree();
+    }).catch(() => { $('msg').textContent = 'Geen verbinding. Probeer het opnieuw.'; });
     }
     </script>
 </body>
